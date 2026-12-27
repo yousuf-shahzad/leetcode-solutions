@@ -1,0 +1,29 @@
+from copy import deepcopy
+
+from solution import Solution
+
+
+def run_cases(solve, cases):
+    for name, args, expected in cases:
+        actual = solve(*deepcopy(args))
+        if actual != expected:
+            raise AssertionError(
+                f"{name}: expected {expected!r}, got {actual!r}"
+            )
+
+
+def solve_problem(*args):
+    return Solution().method(*args)
+
+
+def test_examples():
+    cases = [
+        ("Example 1", (input1, input2), expected1),
+        ("Example 2", (input1, input2), expected2),
+    ]
+    run_cases(solve_problem, cases)
+
+
+if __name__ == "__main__":
+    test_examples()
+    print("Examples passed.")
